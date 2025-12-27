@@ -1,10 +1,8 @@
 import React from 'react'
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import TodoList from "./TodoList/src/screens/TodoList";
 import { NavigationContainer } from '@react-navigation/native';
-import Home from './src/screens/Home';
-import SplashScreen from './src/screens/SplashScreen';
-import { View } from 'react-native';
+import Home from './src/screen/Home';
+import SplashScreen from './src/screen/SplashScreen';
 
 
 const Stack = createNativeStackNavigator();

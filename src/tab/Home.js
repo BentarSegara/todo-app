@@ -1,14 +1,13 @@
 import React, { useState } from "react";
 import {
-  Button,
   Modal,
   Text,
   TextInput,
   TouchableOpacity,
-  useWindowDimensions,
   View,
+  StyleSheet,
 } from "react-native";
-import TodoList from "../layouts//ToDoList";
+import TodoList from "../component/ToDoList";
 
 const Home = () => {
   const [addTaskModal, setAddTaskModal] = useState(false);
@@ -42,21 +41,9 @@ const Home = () => {
   };
 
   return (
-    <View
-      style={{
-        flex: 1,
-        backgroundColor: "white",
-      }}
-    >
-      <View
-        style={{
-          backgroundColor: "crimson",
-          height: 70,
-          justifyContent: "center",
-          alignItems: "center",
-        }}
-      >
-        <Text style={{ fontSize: 20, fontWeight: "bold", color: "white" }}>
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.headerText}>
           My - TO DO
         </Text>
       </View>
@@ -64,61 +51,23 @@ const Home = () => {
       <TodoList tasks={tasks} setTasks={setTasks} removeTask={removeTask} />
 
       <TouchableOpacity onPress={openAddTaskModal}>
-        <View
-          style={{
-            width: 65,
-            height: 65,
-            backgroundColor: "crimson",
-            borderRadius: 50,
-            position: "absolute",
-            bottom: 75,
-            right: 30,
-          }}
-        >
-          <Text
-            style={{
-              fontSize: 45,
-              color: "white",
-              fontWeight: "500",
-              textAlign: "center",
-            }}
-          >
+        <View style={styles.fab}>
+          <Text style={styles.fabText}>
             +
           </Text>
         </View>
       </TouchableOpacity>
 
       <Modal visible={addTaskModal} animationType="fade" transparent={true}>
-        <View
-          style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
-        >
-          <View
-            style={{
-              width: 300,
-              height: 200,
-              padding: 10,
-              elevation: 5,
-              borderRadius: 10,
-              backgroundColor: "white",
-            }}
-          >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
             <View style={{ margin: 10 }}>
-              <Text
-                style={{ fontSize: 16, fontWeight: "500", color: "#7c7878ff" }}
-              >
+              <Text style={styles.modalTitle}>
                 Tambah Tugas Baru
               </Text>
             </View>
 
-            <View
-              style={{
-                borderWidth: 1,
-                borderColor: "#7c7878ff",
-                margin: 10,
-                padding: 5,
-                borderRadius: 5,
-              }}
-            >
+            <View style={styles.inputContainer}>
               <TextInput
                 value={task}
                 onChangeText={(newTask) => setNewTask(newTask)}
@@ -128,24 +77,15 @@ const Home = () => {
               />
             </View>
 
-            <View
-              style={{
-                width: 100,
-                margin: 10,
-                padding: 10,
-                flexDirection: "row",
-                justifyContent: "space-between",
-                alignSelf: "flex-end",
-              }}
-            >
+            <View style={styles.modalButtonsContainer}>
               <TouchableOpacity onPress={() => setAddTaskModal(false)}>
-                <Text style={{ fontWeight: "500", color: "#7c7878ff" }}>
+                <Text style={styles.modalButtonText}>
                   Batal
                 </Text>
               </TouchableOpacity>
 
               <TouchableOpacity onPress={() => addTask(task)}>
-                <Text style={{ fontWeight: "500", color: "#7c7878ff" }}>
+                <Text style={styles.modalButtonText}>
                   Oke
                 </Text>
               </TouchableOpacity>
@@ -156,5 +96,75 @@ const Home = () => {
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "white",
+  },
+  header: {
+    backgroundColor: "crimson",
+    height: 70,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  headerText: {
+    fontSize: 20,
+    fontWeight: "bold",
+    color: "white",
+  },
+  fab: {
+    width: 65,
+    height: 65,
+    backgroundColor: "crimson",
+    borderRadius: 50,
+    position: "absolute",
+    bottom: 75,
+    right: 30,
+  },
+  fabText: {
+    fontSize: 45,
+    color: "white",
+    fontWeight: "500",
+    textAlign: "center",
+  },
+  modalOverlay: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalContent: {
+    width: 300,
+    height: 200,
+    padding: 10,
+    elevation: 5,
+    borderRadius: 10,
+    backgroundColor: "white",
+  },
+  modalTitle: {
+    fontSize: 16,
+    fontWeight: "500",
+    color: "#7c7878ff",
+  },
+  inputContainer: {
+    borderWidth: 1,
+    borderColor: "#7c7878ff",
+    margin: 10,
+    padding: 5,
+    borderRadius: 5,
+  },
+  modalButtonsContainer: {
+    width: 100,
+    margin: 10,
+    padding: 10,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignSelf: "flex-end",
+  },
+  modalButtonText: {
+    fontWeight: "500",
+    color: "#7c7878ff",
+  },
+});
 
 export default Home;

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { SwipeListView } from "react-native-swipe-list-view";
-import { View, Text, TouchableOpacity, Modal } from "react-native";
+import { View, Text, TouchableOpacity, Modal, StyleSheet } from "react-native";
 import CheckBox from "@react-native-community/checkbox";
 
 const ToDoList = ({ tasks, setTasks, removeTask }) => {
@@ -33,23 +33,11 @@ const ToDoList = ({ tasks, setTasks, removeTask }) => {
   };
 
   return (
-    <View style={{ flex: 1, padding: 5 }}>
+    <View style={styles.container}>
       <SwipeListView
         data={tasks}
         renderItem={({ item }) => (
-          <View
-            style={{
-              flex: 1,
-              flexDirection: "row",
-              margin: 5,
-              padding: 10,
-              borderRadius: 5,
-              elevation: 5,
-              backgroundColor: "white",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
-          >
+          <View style={styles.taskCard}>
             <View>
               <CheckBox
                 value={item.isDone}
@@ -57,14 +45,11 @@ const ToDoList = ({ tasks, setTasks, removeTask }) => {
                 tintColors={{ true: "crimson", false: "crimson" }}
               />
             </View>
-            <View style={{ flex: 1, padding: 10 }}>
+            <View style={styles.taskTextContainer}>
               <Text
-                style={{
-                  fontSize: 14,
-                  fontWeight: "500",
-                  color: "#8a8686ff",
+                style={[styles.taskText, {
                   textDecorationLine: item.textDecoration,
-                }}
+                }]}
               >
                 {item.value}
               </Text>
@@ -72,30 +57,10 @@ const ToDoList = ({ tasks, setTasks, removeTask }) => {
           </View>
         )}
         renderHiddenItem={({ item }) => (
-          <View
-            style={{
-              flex: 1,
-              padding: 5,
-              justifyContent: "center",
-              alignItems: "flex-end",
-            }}
-          >
+          <View style={styles.hiddenItemContainer}>
             <TouchableOpacity onPress={() => openRmTaskModal(item.id)}>
-              <View
-                style={{
-                  flex: 1,
-                  width: 75,
-                  margin: 5,
-                  padding: 10,
-                  backgroundColor: "#c22727ff",
-                  borderRadius: 5,
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <Text
-                  style={{ fontSize: 16, color: "white", fontWeight: "400" }}
-                >
+              <View style={styles.deleteButton}>
+                <Text style={styles.deleteButtonText}>
                   Hapus
                 </Text>
               </View>
@@ -111,51 +76,29 @@ const ToDoList = ({ tasks, setTasks, removeTask }) => {
         animationType="fade"
         transparent={true}
       >
-        <View
-          style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
-        >
-          <View
-            style={{
-              width: 300,
-              height: 200,
-              padding: 15,
-              elevation: 5,
-              borderRadius: 10,
-              backgroundColor: "white",
-            }}
-          >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
             <View style={{ margin: 10 }}>
-              <Text
-                style={{ fontSize: 18, fontWeight: "500", color: "#7c7878ff" }}
-              >
+              <Text style={styles.modalTitle}>
                 Hapus Tugas
               </Text>
             </View>
 
-            <View style={{ margin: 10, padding: 5 }}>
+            <View style={styles.modalMessageContainer}>
               <Text style={{ fontSize: 16 }}>
                 Apakah anda yakin ingin menghapus tugas ini ?
               </Text>
             </View>
 
-            <View
-              style={{
-                width: 100,
-                margin: 10,
-                padding: 5,
-                flexDirection: "row",
-                justifyContent: "space-between",
-                alignSelf: "flex-end",
-              }}
-            >
+            <View style={styles.modalButtonsContainer}>
               <TouchableOpacity onPress={closeRmTaskModal}>
-                <Text style={{ fontWeight: "500", color: "#7c7878ff" }}>
+                <Text style={styles.modalButtonText}>
                   Batal
                 </Text>
               </TouchableOpacity>
 
               <TouchableOpacity onPress={onDeleteTask}>
-                <Text style={{ fontWeight: "500", color: "#7c7878ff" }}>
+                <Text style={styles.modalButtonText}>
                   Oke
                 </Text>
               </TouchableOpacity>
@@ -166,5 +109,87 @@ const ToDoList = ({ tasks, setTasks, removeTask }) => {
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 5,
+  },
+  taskCard: {
+    flex: 1,
+    flexDirection: "row",
+    margin: 5,
+    padding: 10,
+    borderRadius: 5,
+    elevation: 5,
+    backgroundColor: "white",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  taskTextContainer: {
+    flex: 1,
+    padding: 10,
+  },
+  hiddenItemContainer: {
+    flex: 1,
+    padding: 5,
+    justifyContent: "center",
+    alignItems: "flex-end",
+  },
+  deleteButton: {
+    flex: 1,
+    width: 75,
+    margin: 5,
+    padding: 10,
+    backgroundColor: "#c22727ff",
+    borderRadius: 5,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  deleteButtonText: {
+    fontSize: 16,
+    color: "white",
+    fontWeight: "400",
+  },
+  modalOverlay: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalContent: {
+    width: 300,
+    height: 200,
+    padding: 15,
+    elevation: 5,
+    borderRadius: 10,
+    backgroundColor: "white",
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: "500",
+    color: "#7c7878ff",
+  },
+  modalMessageContainer: {
+    margin: 10,
+    padding: 5,
+  },
+  modalButtonsContainer: {
+    width: 100,
+    margin: 10,
+    padding: 5,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignSelf: "flex-end",
+  },
+  modalButtonText: {
+    fontWeight: "500",
+    color: "#7c7878ff",
+  },
+  taskText: {
+    fontSize: 14,
+    fontWeight: "500",
+    color: "#8a8686ff",
+  },
+});
 
 export default ToDoList;
