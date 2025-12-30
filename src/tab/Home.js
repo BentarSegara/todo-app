@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Modal,
   Text,
@@ -7,70 +7,74 @@ import {
   View,
   StyleSheet,
 } from "react-native";
-import TodoList from "../component/ToDoList";
+import TodoList from "../component/todolist-component";
+import { getTaskList, storeTasks } from "../util/todo-util";
 
 const Home = () => {
-  const [addTaskModal, setAddTaskModal] = useState(false);
-  const [task, setNewTask] = useState("");
+  const [modalVisible, setModalVisible] = useState(false);
+  const [task, setTask] = useState("");
 
-  const [tasks, setTasks] = useState([
-    { id: 1, value: "Tugas 1", isDone: false, textDecoration: "none" },
-    { id: 2, value: "Tugas 2", isDone: false, textDecoration: "none" },
-    { id: 3, value: "Tugas 3", isDone: false, textDecoration: "none" },
-    { id: 4, value: "Tugas 4", isDone: false, textDecoration: "none" },
-    { id: 5, value: "Tugas 5", isDone: false, textDecoration: "none" },
-  ]);
+  const [tasks, setTasks] = useState([]);
 
   const removeTask = (id) => {
     const newTasks = tasks.filter((task) => task.id != id);
     setTasks(newTasks);
+    storeTasks(newTasks);
   };
 
-  const addTask = (text) => {
-    const id = tasks[tasks.length - 1].id + 1;
-    setTasks([
-      ...tasks,
-      { id: id, value: text, isDone: false, textDecoration: "none" },
-    ]);
-    setAddTaskModal(false);
+  const addTask = () => {
+    if (task !== "") {
+      const id = tasks.length + 1;
+      const newTasks = [
+        ...tasks,
+        {
+          id: id,
+          value: task,
+          isDone: false,
+        },
+      ];
+
+      setTasks(newTasks);
+      storeTasks(newTasks);
+      setModalVisible(false);
+    }
   };
 
   const openAddTaskModal = () => {
-    setNewTask("");
-    setAddTaskModal(true);
+    setTask("");
+    setModalVisible(true);
   };
+
+  useEffect(() => {
+    const taskList = getTaskList();
+    if (taskList) setTasks(taskList);
+  }, []);
 
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.headerText}>
-          My - TO DO
-        </Text>
+        <Text style={styles.headerText}>My - TO DO</Text>
       </View>
 
       <TodoList tasks={tasks} setTasks={setTasks} removeTask={removeTask} />
 
       <TouchableOpacity onPress={openAddTaskModal}>
         <View style={styles.fab}>
-          <Text style={styles.fabText}>
-            +
-          </Text>
+          <Text style={styles.fabText}>+</Text>
         </View>
       </TouchableOpacity>
 
-      <Modal visible={addTaskModal} animationType="fade" transparent={true}>
+      <Modal visible={modalVisible} animationType="fade" transparent={true}>
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <View style={{ margin: 10 }}>
-              <Text style={styles.modalTitle}>
-                Tambah Tugas Baru
-              </Text>
+              <Text style={styles.modalTitle}>Tambah Tugas Baru</Text>
             </View>
 
             <View style={styles.inputContainer}>
               <TextInput
                 value={task}
-                onChangeText={(newTask) => setNewTask(newTask)}
+                onChangeText={(newTask) => setTask(newTask)}
                 placeholder="masukkan tugas baru..."
                 placeholderTextColor={"#a7a4a4ff"}
                 style={{ color: "black" }}
@@ -78,16 +82,12 @@ const Home = () => {
             </View>
 
             <View style={styles.modalButtonsContainer}>
-              <TouchableOpacity onPress={() => setAddTaskModal(false)}>
-                <Text style={styles.modalButtonText}>
-                  Batal
-                </Text>
+              <TouchableOpacity onPress={() => modalVisible(false)}>
+                <Text style={styles.modalButtonText}>Batal</Text>
               </TouchableOpacity>
 
-              <TouchableOpacity onPress={() => addTask(task)}>
-                <Text style={styles.modalButtonText}>
-                  Oke
-                </Text>
+              <TouchableOpacity onPress={addTask}>
+                <Text style={styles.modalButtonText}>Oke</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
   },
   header: {
     backgroundColor: "crimson",
-    height: 70,
+    height: 75,
     justifyContent: "center",
     alignItems: "center",
   },

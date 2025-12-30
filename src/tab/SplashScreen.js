@@ -1,37 +1,34 @@
-import { useNavigation } from '@react-navigation/native'
-import React, { useEffect, useState } from 'react'
-import { Text, View, StyleSheet } from 'react-native'
+import { useNavigation } from "@react-navigation/native";
+import React, { useEffect, useState } from "react";
+import { Text, View, StyleSheet } from "react-native";
 
 const SplashScreen = () => {
-    const navigation = useNavigation()
-    const [animating, setAnimate] = useState(true)
-    useEffect(() =>{setTimeout(() => {
-        setAnimate(false);
-        navigation.navigate('Home')
-    }, 1000)
-    }, [])
+  const navigation = useNavigation();
+  useEffect(() => {
+    setTimeout(() => {
+      navigation.navigate("Home");
+    }, 1000);
+  }, []);
 
-    return (
-        <View style={styles.container}>
-            <Text style={styles.title}>
-                To Do List App
-            </Text>
-        </View>
-    )
-}
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>To Do List App</Text>
+    </View>
+  );
+};
 
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: 'crimson',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    title: {
-        fontSize: 18,
-        fontWeight: 'bold',
-        color: 'white',
-    },
+  container: {
+    flex: 1,
+    backgroundColor: "crimson",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: "bold",
+    color: "white",
+  },
 });
 
 export default SplashScreen;

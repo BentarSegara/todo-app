@@ -2,20 +2,20 @@ import React, { useState } from "react";
 import { SwipeListView } from "react-native-swipe-list-view";
 import { View, Text, TouchableOpacity, Modal, StyleSheet } from "react-native";
 import CheckBox from "@react-native-community/checkbox";
+import { storeTasks } from "../util/todo-util";
 
-const ToDoList = ({ tasks, setTasks, removeTask }) => {
+const TodoList = ({ tasks, setTasks, removeTask }) => {
   const [rmTaskModal, setRmTaskModal] = useState({ isOpen: false, idTask: 1 });
-  const setDone = (id) => {
+  const onCheckPress = (id) => {
     const newTasks = tasks.map((task) => {
       if (task.id === id)
         return {
           ...task,
           ["isDone"]: !task.isDone,
-          ["textDecoration"]: task.isDone ? "none" : "line-through",
         };
       else return task;
     });
-
+    storeTasks(newTasks);
     setTasks(newTasks);
   };
 
@@ -41,15 +41,18 @@ const ToDoList = ({ tasks, setTasks, removeTask }) => {
             <View>
               <CheckBox
                 value={item.isDone}
-                onValueChange={() => setDone(item.id)}
+                onValueChange={() => onCheckPress(item.id)}
                 tintColors={{ true: "crimson", false: "crimson" }}
               />
             </View>
             <View style={styles.taskTextContainer}>
               <Text
-                style={[styles.taskText, {
-                  textDecorationLine: item.textDecoration,
-                }]}
+                style={[
+                  styles.taskText,
+                  {
+                    textDecorationLine: item.isDone ? "line-through" : "none",
+                  },
+                ]}
               >
                 {item.value}
               </Text>
@@ -60,9 +63,7 @@ const ToDoList = ({ tasks, setTasks, removeTask }) => {
           <View style={styles.hiddenItemContainer}>
             <TouchableOpacity onPress={() => openRmTaskModal(item.id)}>
               <View style={styles.deleteButton}>
-                <Text style={styles.deleteButtonText}>
-                  Hapus
-                </Text>
+                <Text style={styles.deleteButtonText}>Hapus</Text>
               </View>
             </TouchableOpacity>
           </View>
@@ -79,9 +80,7 @@ const ToDoList = ({ tasks, setTasks, removeTask }) => {
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <View style={{ margin: 10 }}>
-              <Text style={styles.modalTitle}>
-                Hapus Tugas
-              </Text>
+              <Text style={styles.modalTitle}>Hapus Tugas</Text>
             </View>
 
             <View style={styles.modalMessageContainer}>
@@ -92,15 +91,11 @@ const ToDoList = ({ tasks, setTasks, removeTask }) => {
 
             <View style={styles.modalButtonsContainer}>
               <TouchableOpacity onPress={closeRmTaskModal}>
-                <Text style={styles.modalButtonText}>
-                  Batal
-                </Text>
+                <Text style={styles.modalButtonText}>Batal</Text>
               </TouchableOpacity>
 
               <TouchableOpacity onPress={onDeleteTask}>
-                <Text style={styles.modalButtonText}>
-                  Oke
-                </Text>
+                <Text style={styles.modalButtonText}>Oke</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -192,4 +187,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default ToDoList;
+export default TodoList;

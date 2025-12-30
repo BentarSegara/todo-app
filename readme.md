@@ -1,112 +1,178 @@
-# 📝 ToDo-App
+# 📝 To-Do List App
 
-Aplikasi To-Do List sederhana yang dibangun menggunakan **React Native** dan **Expo**. Aplikasi ini memungkinkan pengguna untuk mengelola daftar tugas harian dengan fitur tambah, hapus, dan tandai tugas selesai.
+Aplikasi manajemen tugas sederhana yang dibangun menggunakan **React Native** dengan **Expo**. Aplikasi ini memungkinkan pengguna untuk membuat, menandai selesai, dan menghapus tugas dengan antarmuka yang intuitif.
 
-## 📱 Preview
+---
 
-Aplikasi ini terdiri dari:
-- **Splash Screen** - Tampilan pembuka dengan tema crimson
-- **Home Screen** - Halaman utama untuk mengelola daftar tugas
+## ✨ Fitur Utama
 
-## ✨ Fitur
+- **Tambah Tugas** - Membuat tugas baru melalui modal input
+- **Tandai Selesai** - Menandai tugas sebagai selesai dengan checkbox
+- **Hapus Tugas** - Menghapus tugas dengan gesture swipe ke kiri
+- **Penyimpanan Lokal** - Data tugas tersimpan secara lokal menggunakan MMKV
+- **Splash Screen** - Tampilan awal yang menarik saat aplikasi dibuka
 
-- ✅ Menambahkan tugas baru
-- ✅ Menandai tugas sebagai selesai (dengan efek strikethrough)
-- ✅ Menghapus tugas dengan gesture swipe
-- ✅ Modal konfirmasi sebelum menghapus tugas
-- ✅ Navigasi antar halaman dengan animasi
+---
 
-## 🛠️ Teknologi yang Digunakan
+## 🛠️ Tech Stack
 
-| Teknologi | Versi |
-|-----------|-------|
-| React | 19.1.0 |
-| React Native | 0.81.4 |
-| Expo | ~54.0.10 |
-| React Navigation (Native) | ^7.1.17 |
-| React Navigation (Native Stack) | ^7.3.26 |
-| React Native Swipe List View | ^3.2.9 |
-| React Native Community Checkbox | ^0.5.20 |
+| Teknologi | Versi | Deskripsi |
+|-----------|-------|-----------|
+| React Native | 0.81.4 | Framework mobile development |
+| Expo | ~54.0.10 | Platform pengembangan React Native |
+| React | 19.1.0 | Library UI |
+| React Navigation | ^7.1.17 | Navigasi antar layar |
+| React Native MMKV | ^4.1.0 | Penyimpanan data lokal |
+| React Native Swipe List View | ^3.2.9 | Gesture swipe untuk list |
 
-## 📁 Struktur Direktori
+---
+
+## 📁 Struktur Proyek
 
 ```
-ToDo-App/
-├── App.js                    # Entry point utama aplikasi
-├── index.js                  # Registrasi aplikasi
-├── package.json              # Konfigurasi dependencies
-├── app.json                  # Konfigurasi Expo
-├── assets/                   # Aset gambar (icon, splash)
-├── src/
-│   ├── component/
-│   │   └── ToDoList.js       # Komponen daftar tugas dengan swipe-to-delete
-│   └── tab/
-│       ├── Home.js           # Halaman utama
-│       └── SplashScreen.js   # Halaman splash screen
-└── android/                  # Konfigurasi native Android
+todo-app/
+├── 📂 assets/                    # Asset gambar dan ikon
+│   ├── adaptive-icon.png
+│   ├── favicon.png
+│   ├── icon.png
+│   └── splash-icon.png
+├── 📂 src/                       # Source code utama
+│   ├── 📂 component/             # Komponen reusable
+│   │   └── todolist-component.js # Komponen daftar tugas
+│   ├── 📂 tab/                   # Layar/halaman aplikasi
+│   │   ├── Home.js               # Halaman utama
+│   │   └── SplashScreen.js       # Halaman splash screen
+│   └── 📂 util/                  # Fungsi utilitas
+│       └── todo-util.js          # Utilitas penyimpanan data
+├── App.js                        # Entry point aplikasi
+├── index.js                      # Registry komponen
+├── app.json                      # Konfigurasi Expo
+├── package.json                  # Dependensi proyek
+└── readme.md                     # Dokumentasi
 ```
 
-## 🚀 Cara Menjalankan
+---
+
+## 🚀 Instalasi & Menjalankan
 
 ### Prasyarat
 
-Pastikan Anda telah menginstal:
-- [Node.js](https://nodejs.org/) (versi LTS)
-- [Expo CLI](https://docs.expo.dev/get-started/installation/)
-- [Android Studio](https://developer.android.com/studio) (untuk emulator Android) atau perangkat fisik
+- Node.js (versi terbaru)
+- npm atau yarn
+- Expo CLI
+- Android Studio / Xcode (untuk emulator)
 
-### Instalasi
+### Langkah Instalasi
 
-1. Clone repository ini:
+1. **Clone repository**
    ```bash
    git clone <repository-url>
-   cd ToDo-App
+   cd todo-app
    ```
 
-2. Install dependencies:
+2. **Install dependensi**
    ```bash
    npm install
    ```
 
-3. Jalankan aplikasi:
+3. **Jalankan aplikasi**
    ```bash
-   # Menggunakan Expo
+   # Menjalankan dengan Expo
    npm start
 
-   # Langsung ke Android
+   # Menjalankan di Android
    npm run android
 
-   # Langsung ke iOS
+   # Menjalankan di iOS
    npm run ios
 
-   # Langsung ke Web
+   # Menjalankan di Web
    npm run web
    ```
 
-## 📖 Penggunaan
+---
 
-1. **Menambah Tugas Baru**
-   - Tekan tombol `+` (floating action button) di pojok kanan bawah
-   - Masukkan nama tugas pada modal yang muncul
-   - Tekan "Oke" untuk menyimpan
+## 📱 Tampilan Aplikasi
 
-2. **Menandai Tugas Selesai**
-   - Centang checkbox di sebelah kiri tugas
-   - Teks tugas akan memiliki efek strikethrough
+### Layar Utama (Home)
+- Header dengan judul "My - TO DO"
+- Daftar tugas dengan checkbox
+- Tombol floating action button (+) untuk menambah tugas
+- Modal untuk input tugas baru
 
-3. **Menghapus Tugas**
-   - Swipe tugas ke kiri
-   - Tekan tombol "Hapus" yang muncul
-   - Konfirmasi penghapusan pada modal
+### Interaksi Tugas
+- **Checkbox** - Tap untuk menandai tugas selesai/belum selesai
+- **Swipe Kiri** - Geser tugas ke kiri untuk menampilkan tombol hapus
+- **Modal Konfirmasi** - Konfirmasi sebelum menghapus tugas
+
+---
 
 ## 🎨 Tema Warna
 
-Aplikasi menggunakan skema warna:
-- **Primary**: Crimson (`#DC143C`)
-- **Background**: White (`#FFFFFF`)
-- **Text Secondary**: `#7c7878ff`
-- **Danger**: `#c22727ff`
+| Elemen | Warna |
+|--------|-------|
+| Primary (Header, FAB) | `crimson` |
+| Background | `white` |
+| Text Muted | `#7c7878` |
+| Delete Button | `#c22727` |
 
-## 📄 Lisensi
+---
+
+## 📄 Komponen Utama
+
+### `App.js`
+Entry point aplikasi yang mengatur navigasi menggunakan React Navigation Native Stack.
+
+### `Home.js`
+Layar utama yang menampilkan:
+- Header aplikasi
+- Daftar tugas (TodoList component)
+- FAB untuk menambah tugas
+- Modal input tugas baru
+
+### `SplashScreen.js`
+Layar splash yang ditampilkan selama 1 detik saat aplikasi dibuka sebelum navigasi ke Home.
+
+### `todolist-component.js`
+Komponen yang menangani:
+- Render daftar tugas dengan SwipeListView
+- Checkbox untuk status tugas
+- Tombol hapus dengan swipe gesture
+- Modal konfirmasi hapus
+
+### `todo-util.js`
+Utilitas untuk:
+- `storeTasks()` - Menyimpan tugas ke storage lokal
+- `getTaskList()` - Mengambil daftar tugas dari storage
+
+---
+
+## 📦 Dependensi
+
+```json
+{
+  "@react-native-community/checkbox": "^0.5.20",
+  "@react-navigation/native": "^7.1.17",
+  "@react-navigation/native-stack": "^7.3.26",
+  "expo": "~54.0.10",
+  "expo-status-bar": "~3.0.8",
+  "react": "19.1.0",
+  "react-native": "0.81.4",
+  "react-native-mmkv": "^4.1.0",
+  "react-native-safe-area-context": "~5.6.0",
+  "react-native-screens": "~4.16.0",
+  "react-native-swipe-list-view": "^3.2.9"
+}
+```
+
+---
+
+## 📝 Lisensi
 
 Proyek ini dilisensikan di bawah lisensi **0BSD**.
+
+---
+
+## 👤 Kontributor
+
+Dibuat dengan ❤️ menggunakan React Native & Expo
